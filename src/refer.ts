@@ -493,10 +493,12 @@ function refer(this: any, options: ReferOptions) {
       }
     })
 
+    // The rule's where clause is checked by the subscribers. A pattern
+    // value must be a string, a number or a boolean on Seneca 4, and an
+    // object here only ever matched the q of every entity message.
     return {
       role: 'entity',
       cmd: rule.cmd,
-      q: rule.where,
       ...canon,
       out$: true,
     }
