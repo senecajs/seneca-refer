@@ -20,6 +20,12 @@ history.
   required `@octokit/rest`, which is not a dependency).
 * The plugin documentation module puts its action descriptions under
   `messages`, as `@seneca/doc` 9 requires.
+* The rule subscriptions no longer put the rule's `where` object into the
+  pattern as `q`. Seneca 4 refuses a pattern value that is not a string, a
+  number or a boolean, so the plugin failed to start. On Seneca 3 the object
+  only matched the `q` that every entity message has, so the subscriptions
+  fire for the same messages as before, and the subscribers still check the
+  rule's `where`.
 * Tests run on Seneca 4 with `@seneca/entity` 29 and `@seneca/entity-util` 4,
   load them by their full names (B14) and no longer use `promisify`. The rule
   subscriptions on `role:entity,cmd:save` still fire with `@seneca/entity` 29.
