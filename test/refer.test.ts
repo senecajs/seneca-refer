@@ -1,5 +1,8 @@
 /* Copyright © 2022 Seneca Project Contributors, MIT License. */
 
+import { describe, test } from 'node:test'
+import assert from 'node:assert/strict'
+
 import Seneca from 'seneca'
 import SenecaMsgTest from 'seneca-msg-test'
 // import { Maintain } from '@seneca/maintain'
@@ -15,7 +18,7 @@ import InviteMessages from './invite.messages'
 
 describe('refer', () => {
   test('happy', async () => {
-    expect(ReferDoc).toBeDefined()
+    assert.notEqual(ReferDoc, undefined)
     const seneca = Seneca({ legacy: false })
       .test()
       .use('@seneca/entity')
@@ -34,8 +37,8 @@ describe('refer', () => {
     let genToken = seneca.export('refer/genToken')
     let genCode = seneca.export('refer/genCode')
 
-    expect(genToken().length).toEqual(16)
-    expect(genCode().length).toEqual(6)
+    assert.equal(genToken().length, 16)
+    assert.equal(genCode().length, 6)
   })
 
 
