@@ -34,8 +34,6 @@ const created = await seneca.post('biz:refer,create:entry', {
 await seneca.post('biz:refer,accept:entry', { token: created.entry.token })
 ```
 
-<!--START:options-->
-
 ## More Examples
 
 See [test/](test/) for more usage examples.
@@ -54,15 +52,24 @@ If you're using this module and need help, you can:
 
 ## API
 
-### Options
+<!--START:options-->
 
-_None._
+
+## Options
+
+* `debug` : boolean <i><small>false</small></i>
+* `token.len` : number <i><small>16</small></i>
+* `token.alphabet` : any
+* `code.len` : number <i><small>6</small></i>
+* `code.alphabet` : string <i><small>"BCDFGHJKLMNPQRSTVWXYZ2456789"</small></i>
+
 
 <!--END:options-->
 
 <!--START:action-list-->
 
-### Action Patterns
+
+## Action Patterns
 
 * [accept:entry,biz:refer](#-acceptentrybizrefer-)
 * [biz:refer,create:entry](#-bizrefercreateentry-)
@@ -71,15 +78,16 @@ _None._
 * [biz:refer,load:entry](#-bizreferloadentry-)
 * [biz:refer,load:rules](#-bizreferloadrules-)
 * [biz:refer,lost:entry](#-bizreferlostentry-)
-* [biz:refer,update:occur](#-bizreferupdateoccur-)
 * [biz:refer,update:entry](#-bizreferupdateentry-)
+* [biz:refer,update:occur](#-bizreferupdateoccur-)
 
 
 <!--END:action-list-->
 
 <!--START:action-desc-->
 
-### Action Descriptions
+
+## Action Descriptions
 
 ### &laquo; `accept:entry,biz:refer` &raquo;
 
@@ -130,14 +138,14 @@ No description provided.
 
 
 ----------
-### &laquo; `biz:refer,update:occur` &raquo;
+### &laquo; `biz:refer,update:entry` &raquo;
 
 No description provided.
 
 
 
 ----------
-### &laquo; `biz:refer,update:entry` &raquo;
+### &laquo; `biz:refer,update:occur` &raquo;
 
 No description provided.
 
